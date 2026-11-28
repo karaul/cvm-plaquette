@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvm-plaquette"
+version = "0.1.0"
+description = "Closed-form cluster variation method with the minimal ring cluster (Ising model, planar lattices)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "E. V. Votyakov" }]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["cvm_plaquette"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::RuntimeWarning"]
