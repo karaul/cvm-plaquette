@@ -1,4 +1,5 @@
 import itertools
+import math
 
 import numpy as np
 import pytest
@@ -102,3 +103,17 @@ def test_low_temperature_series_square_lattice():
     d = cp.trivial_free_energy(a, 4) - st.bg[0]
     assert (d - a**4 - 2 * a**6) / a**8 == pytest.approx(4.5, abs=0.02)
     assert (1 - st.m[0] - 2 * a**4 - 8 * a**6) / a**8 == pytest.approx(34, abs=0.3)
+
+
+@pytest.mark.parametrize("z", ZS)
+def test_long_ring_is_the_pair_approximation(z):
+    """ring = inf (v = 1/a^2, same u) reproduces the independent QCA module."""
+    a = 0.5
+    g = np.array([0.6, 0.9, 1.3, 1.8])
+    st = cp.state(a, g, z, ring=math.inf)
+    assert np.all(st.physical)
+    assert st.p * st.q == pytest.approx(1 / a**2)
+    assert st.y_AA * st.y_BB / st.y_AB**2 == pytest.approx(1 / a**2)
+    assert st.y_AB == pytest.approx(qca.pair_AB(a, st.m), abs=1e-13)
+    assert st.bh == pytest.approx(qca.field(a, st.m, z), abs=1e-12)
+    assert st.bg == pytest.approx(qca.free_energy(a, st.m, z), abs=1e-12)

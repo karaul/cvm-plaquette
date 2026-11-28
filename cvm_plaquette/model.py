@@ -21,7 +21,11 @@ with the symmetric 2x2 matrix X = [[p, 1], [1, q]].  For every lattice
     p (1 - a*gamma) = q (1 - a/gamma) = kappa ,
 
 and kappa**2 follows from a linear (z = 4, 6) or quadratic (z = 3)
-equation.  Everything below is explicit; no iterations are needed to
+equation.  The pair (quasi-chemical, Bethe) approximation is the limit of
+an infinitely long ring, kappa**2 = (1 - a*gamma)(1 - a/gamma)/a**2; it is
+available as ``state(a, gamma, z, ring=math.inf)``.
+
+Everything below is explicit; no iterations are needed to
 obtain a state.  Root finding is used only to locate special points
 (binodal for z = 3, 6; critical point for z = 3).
 
@@ -31,6 +35,7 @@ fields and free energies are dimensionless (beta*h, beta*f per site).
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -96,6 +101,7 @@ class State:
     bh: np.ndarray  #: beta*h
     bf: np.ndarray  #: beta*f(h) per site, f = e - T s - h m
     bg: np.ndarray  #: beta*g(m) per site, g = f + h m
+    ring: float = 0  #: ring length n used (math.inf = pair approximation)
 
     @property
     def theta(self) -> np.ndarray:
@@ -112,7 +118,9 @@ class State:
         ``config`` is a sequence of n spins (+1/-1 or 1/0) listed around
         the ring.
         """
-        n = RING[self.z]
+        n = self.ring or RING[self.z]
+        if math.isinf(n):
+            raise ValueError("no ring probability in the pair approximation (ring = inf)")
         s = [1 if c > 0 else 0 for c in config]
         if len(s) != n:
             raise ValueError(f"need {n} spins for z = {self.z}")
@@ -130,7 +138,9 @@ def _kappa2(a, gamma, n):
     P = A * B
     S = A + B
     with np.errstate(divide="ignore", invalid="ignore"):
-        if n == 3:
+        if math.isinf(n):
+            w = P / (a * a)
+        elif n == 3:
             w = P / (1.0 - S)
         elif n == 4:
             w = P * (P + S) / (P + S - S * S)
@@ -167,7 +177,7 @@ def _log_trace_power(p, q, n):
     return n * np.log(lp) + np.log1p((lm / lp) ** n)
 
 
-def state(a: float, gamma, z: int = 4) -> State:
+def state(a: float, gamma, z: int = 4, ring=None) -> State:
     """Explicit solution of the CVM equations at given ``a`` and ``gamma``.
 
     Parameters
@@ -179,8 +189,16 @@ def state(a: float, gamma, z: int = 4) -> State:
         symmetric state m = 0; gamma > 1 gives m > 0.
     z : {3, 4, 6}
         Coordination number.
+    ring : None or math.inf
+        None (default): the elementary ring of the lattice, n = RING[z].
+        math.inf: an infinitely long ring, which is the pair
+        (quasi-chemical) approximation for the same z.
     """
     n = _check_z(z)
+    if ring is not None:
+        if not (math.isinf(ring) or ring == n):
+            raise ValueError("ring must be None, RING[z] or math.inf")
+        n = ring
     g = np.atleast_1d(np.asarray(gamma, dtype=float))
     w, A, B = _kappa2(a, g, n)
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -198,9 +216,12 @@ def state(a: float, gamma, z: int = 4) -> State:
         m = y_AA - y_BB
         bh = 0.5 * np.log(x_A / x_B) - 0.5 * z * np.log(g)
         log_r2 = np.log(y_AB) + 0.5 * np.log(a) - np.log(x_A * x_B) / z
-        bf = -(z / n) * (0.5 * n * log_r2 + _log_trace_power(p, q, n))
+        if math.isinf(n):
+            bf = -z * (0.5 * log_r2 + np.log(_eigen(p, q)[0]))
+        else:
+            bf = -(z / n) * (0.5 * n * log_r2 + _log_trace_power(p, q, n))
         bg = bf + bh * m
-    return State(a, z, g, ok, p, q, y_AA, y_AB, y_BB, x_A, m, bh, bf, bg)
+    return State(a, z, g, ok, p, q, y_AA, y_AB, y_BB, x_A, m, bh, bf, bg, n)
 
 
 def trivial_free_energy(a: float, z: int = 4) -> float:

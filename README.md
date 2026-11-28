@@ -52,6 +52,14 @@ st = cp.state(a=0.45, gamma=1.3, z=4)  # one state, a = exp(-2J/kT)
 st.m, st.bh, st.bf, st.ring_probability([1, 1, -1, -1])
 ```
 
+The pair (quasi-chemical) approximation is the limit of an infinitely long
+ring in the same formulas, `p*q = 1/a**2` instead of the ring expression:
+
+```python
+import math
+cp.state(a=0.45, gamma=1.3, z=4, ring=math.inf)   # QCA from the same code
+```
+
 `python scripts/make_figures.py` writes the three figures of the paper into
 `figures/` in a few seconds.
 
