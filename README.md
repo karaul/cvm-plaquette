@@ -19,8 +19,8 @@ probabilities** (the "region without solutions").
 It accompanies the paper
 
 > E. V. Votyakov, *Closed-form ring cluster variation method on planar
-> lattices: explicit solution, the region without solutions, and open code*
-> (preprint, 2026).
+> lattices: explicit solution, the region without solutions, and open code*,
+> [arXiv:2612.06364](https://arxiv.org/abs/2612.06364) (2026).
 
 and the journal articles it builds on: E. V. Votyakov and Yu. K. Tovbin,
 Russ. J. Phys. Chem. A **97**, 1089 (2023) and **97**, 947 (2023).

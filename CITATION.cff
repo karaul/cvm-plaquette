@@ -3,6 +3,7 @@ message: "If you use this software, please cite the paper below."
 title: "cvm-plaquette: closed-form cluster variation method with the minimal ring cluster"
 version: 0.1.0
 license: MIT
+repository-code: "https://github.com/karaul/cvm-plaquette"
 authors:
   - family-names: Votyakov
     given-names: E. V.
@@ -12,8 +13,11 @@ preferred-citation:
   authors:
     - family-names: Votyakov
       given-names: E. V.
+  journal: "arXiv preprint arXiv:2612.06364"
   year: 2026
-  notes: "arXiv preprint; add the identifier after submission"
+  month: 12
+  doi: 10.48550/arXiv.2612.06364
+  url: "https://arxiv.org/abs/2612.06364"
 references:
   - type: article
     title: "A Simple Highly Accurate Algebraic Model of Phase Transitions on Square, Hexagonal, and Triangular Flat Faces"
