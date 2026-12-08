@@ -1,5 +1,9 @@
 # cvm-plaquette
 
+[![tests](https://github.com/karaul/cvm-plaquette/actions/workflows/tests.yml/badge.svg)](https://github.com/karaul/cvm-plaquette/actions/workflows/tests.yml)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.06364-b31b1b.svg)](https://arxiv.org/abs/2612.06364)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Closed-form cluster variation method (CVM) for the Ising model / lattice gas
 on the three regular planar lattices, with the smallest closed cluster as the
 basic one:
