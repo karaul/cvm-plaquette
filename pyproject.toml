@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cvm-plaquette"
-version = "0.1.0"
+version = "1.0.0"
 description = "Closed-form cluster variation method with the minimal ring cluster (Ising model, planar lattices)"
 readme = "README.md"
 license = { text = "MIT" }

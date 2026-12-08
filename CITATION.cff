@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "cvm-plaquette: closed-form cluster variation method with the minimal ring cluster"
-version: 0.1.0
+version: 1.0.0
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/karaul/cvm-plaquette"
 authors:
