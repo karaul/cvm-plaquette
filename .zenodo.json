@@ -4,7 +4,8 @@
   "description": "<p>Closed-form solution of the ring cluster variation method (hexagon, 2x2 plaquette, triangle) for the Ising model in a field on the honeycomb, square and triangular lattices: isotherms, binodal, the region without solutions and the free energy without iterations. Described in E. V. Votyakov, arXiv:2612.06364.</p>",
   "creators": [
     {
-      "name": "Votyakov, Evgeny V."
+      "name": "Votyakov, Evgeny V.",
+      "orcid": "0000-0002-6345-4726"
     }
   ],
   "license": "mit",

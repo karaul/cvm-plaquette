@@ -9,12 +9,14 @@ repository-code: "https://github.com/karaul/cvm-plaquette"
 authors:
   - family-names: Votyakov
     given-names: E. V.
+    orcid: "https://orcid.org/0000-0002-6345-4726"
 preferred-citation:
   type: article
   title: "Closed-form ring cluster variation method on planar lattices: explicit solution, the region without solutions, and open code"
   authors:
     - family-names: Votyakov
       given-names: E. V.
+      orcid: "https://orcid.org/0000-0002-6345-4726"
   journal: "arXiv preprint arXiv:2612.06364"
   year: 2026
   month: 12
@@ -26,6 +28,7 @@ references:
     authors:
       - family-names: Votyakov
         given-names: E. V.
+        orcid: "https://orcid.org/0000-0002-6345-4726"
       - family-names: Tovbin
         given-names: Yu. K.
     journal: "Russian Journal of Physical Chemistry A"
@@ -38,6 +41,7 @@ references:
     authors:
       - family-names: Votyakov
         given-names: E. V.
+        orcid: "https://orcid.org/0000-0002-6345-4726"
       - family-names: Tovbin
         given-names: Yu. K.
     journal: "Russian Journal of Physical Chemistry A"
