@@ -97,5 +97,7 @@ The author is glad to explain any detail privately: karaul@gmail.com.
 
 ## License
 
-MIT, see `LICENSE`.  If you use the code, please cite the paper
-(`CITATION.cff`).
+MIT, see `LICENSE`.  If you use this code or method in a publication, please cite
+[arXiv:2612.06364](https://arxiv.org/abs/2612.06364) (`CITATION.cff`); for the plaquette as a replacement of
+the pair (Bethe) approximation in belief propagation and tensor-network contraction, please also cite
+[arXiv:2612.15298](https://arxiv.org/abs/2612.15298).
