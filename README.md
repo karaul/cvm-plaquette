@@ -15,6 +15,10 @@ basic one:
 | square     | 4 | plaquette (2×2)    |
 | triangular | 6 | triangle (3 sites) |
 
+The module `cvm_plaquette.kagome` treats the kagome lattice (z = 4), where
+each bond separates a triangle from a hexagon and carries two pair factors,
+one per side; two scalar equations remain (arXiv:2612.06364 v2, Sec. 4).
+
 In this approximation the equilibrium state is known **explicitly**: no
 iterations and no message passing.  The code returns isotherms, the binodal,
 pair and cluster probabilities and the free energy, and it tells you where
