@@ -152,8 +152,14 @@ def minimize_direct(a, bh, m0=0.3):
     cons = [dict(type="eq", fun=lambda v: [v[:8].sum() - 1, v[8:].sum() - 1]),
             dict(type="eq", fun=lambda v: (_pair_marginal(v[:8], 3)
                                             - _pair_marginal(v[8:], 6))[[0, 2, 3]])]
-    r = minimize(lambda v: functional(v[:8], v[8:], a, bh)[0],
-                 np.concatenate([P3, P6]), method="SLSQP", constraints=cons,
-                 bounds=[(1e-14, 1)] * 72, options=dict(ftol=1e-15, maxiter=2000))
+    v, last = np.concatenate([P3, P6]), np.inf
+    for _ in range(20):  # restart: older SLSQP versions stop early
+        r = minimize(lambda w: functional(w[:8], w[8:], a, bh)[0], v,
+                     method="SLSQP", constraints=cons, bounds=[(1e-14, 1)] * 72,
+                     options=dict(ftol=1e-15, maxiter=2000))
+        v = r.x
+        if abs(r.fun - last) < 1e-13:
+            break
+        last = r.fun
     bf, m, y3, _ = functional(r.x[:8], r.x[8:], a, bh)
     return dict(bf=bf, m=m, yAB=y3[2], success=r.success)
