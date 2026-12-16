@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "cvm-plaquette: ring cluster variation method on planar lattices"
 version: 1.1.0
-doi: 10.5281/zenodo.25098863
+doi: 10.5281/zenodo.25098862
 date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/karaul/cvm-plaquette"
