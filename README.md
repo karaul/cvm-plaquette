@@ -18,6 +18,9 @@ basic one:
 The module `cvm_plaquette.kagome` treats the kagome lattice (z = 4), where
 each bond separates a triangle from a hexagon and carries two pair factors,
 one per side; two scalar equations remain (arXiv:2612.06364 v2, Sec. 4).
+The module `cvm_plaquette.square_octagon` treats the 4.8.8 lattice (z = 3),
+with squares and octagons and two couplings; six polynomial equations,
+solved by Newton's method (Sec. 4.3).
 
 In this approximation the equilibrium state is known **explicitly**: no
 iterations and no message passing.  The code returns isotherms, the binodal,
