@@ -1,7 +1,7 @@
 # cvm-plaquette
 
 [![tests](https://github.com/karaul/cvm-plaquette/actions/workflows/tests.yml/badge.svg)](https://github.com/karaul/cvm-plaquette/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098863.svg)](https://doi.org/10.5281/zenodo.25098863)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098862.svg)](https://doi.org/10.5281/zenodo.25098862)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.06364-b31b1b.svg)](https://arxiv.org/abs/2612.06364)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -137,7 +137,7 @@ The author is glad to explain any detail privately: karaul@gmail.com.
 
 ## License
 
-MIT, see `LICENSE`.  If you use this code or method in a publication, please cite
+MIT, see `LICENSE`.  Software DOI (all versions): [10.5281/zenodo.25098862](https://doi.org/10.5281/zenodo.25098862); v1.1.0: [10.5281/zenodo.25262411](https://doi.org/10.5281/zenodo.25262411).  If you use this code or method in a publication, please cite
 [arXiv:2612.06364](https://arxiv.org/abs/2612.06364) (`CITATION.cff`); for the plaquette as a replacement of
 the pair (Bethe) approximation in belief propagation and tensor-network contraction, please also cite
 [arXiv:2612.15298](https://arxiv.org/abs/2612.15298).
