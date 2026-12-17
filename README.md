@@ -33,6 +33,14 @@ lattice, tetrahedron on fcc, adamantane cage on diamond) is in the companion
 package [cvm-cube](https://github.com/karaul/cvm-cube)
 ([doi:10.5281/zenodo.25098722](https://doi.org/10.5281/zenodo.25098722)).
 
+![Error of T_c: pair approximation vs smallest closed cluster](docs/img/tc_error.png)
+
+*Error of the Ising critical temperature against the exact or best known value.
+Grey: the pair (Bethe) approximation, which is also the fixed point of belief
+propagation. Blue: the smallest closed cluster, at nearly the same cost.
+Planar lattices: this package; 3D: [cvm-cube](https://github.com/karaul/cvm-cube).
+Script: `scripts/make_readme_figure.py`.*
+
 It accompanies the paper
 
 > E. V. Votyakov, *Closed-form ring cluster variation method on planar
